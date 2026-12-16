@@ -1,0 +1,2 @@
+# Allowlist format: rule:path-glob  (or just a path glob)
+# stripe-publishable-key:*/config.js
