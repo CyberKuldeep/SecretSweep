@@ -44,29 +44,31 @@ Real output from the bundled example (`secretsweep examples/demo-app`, exit code
 
 ```text
 SecretSweep 0.1.0 - scanned 4 file(s)
-Findings: critical=3, high=2, medium=1, low=0, info=2
+Findings: critical=3, high=3, medium=1, low=0, info=2
 
-[CRITICAL] github-token: GitHub token
-  examples/demo-app/mcp.json:7  value: <redacted len=44>
+[CRITICAL] generic-assignment: Hard-coded credential assignment
+  examples/demo-app/mcp.json:7  value: <redacted len=23>
   note: Secret inside MCP config env block - these files get shared/committed often.
-[CRITICAL] aws-access-key: AWS access key ID
-  examples/demo-app/src/config.js:4  value: <redacted len=20>
+[CRITICAL] generic-assignment: Hard-coded credential assignment
+  examples/demo-app/src/config.js:5  value: <redacted len=25>
   note: FRONTEND-EXPOSED: secret in a client-side file ships to every browser.
-[CRITICAL] stripe-secret-key: Stripe SECRET key
-  examples/demo-app/src/config.js:5  value: <redacted len=29>
-  note: Secret keys must only exist on a server. FRONTEND-EXPOSED: secret in a client-side file ships to every browser.
+[CRITICAL] generic-assignment: Hard-coded credential assignment
+  examples/demo-app/src/config.js:6  value: <redacted len=25>
+  note: FRONTEND-EXPOSED: secret in a client-side file ships to every browser.
 [HIGH] generic-assignment: Hard-coded credential assignment
   examples/demo-app/server.py:5  value: <redacted len=24>
-[HIGH] google-api-key: Google API key
-  examples/demo-app/server.py:6  value: <redacted len=39>
+[HIGH] generic-assignment: Hard-coded credential assignment
+  examples/demo-app/server.py:6  value: <redacted len=24>
+[HIGH] generic-assignment: Hard-coded credential assignment
+  examples/demo-app/server.py:7  value: <redacted len=26>
 [MEDIUM] env-not-ignored: .env is not covered by .gitignore
   examples/demo-app/.gitignore  value: <redacted>
   note: Add a line containing exactly: .env
 [INFO] stripe-publishable-key: Stripe publishable key (safe to expose)
-  examples/demo-app/src/config.js:6  value: <redacted len=29>
+  examples/demo-app/src/config.js:7  value: <redacted len=29>
   note: Publishable keys are designed for browsers; listed for visibility only.
 [INFO] razorpay-key-id: Razorpay key ID (public identifier)
-  examples/demo-app/src/config.js:7  value: <redacted len=22>
+  examples/demo-app/src/config.js:8  value: <redacted len=22>
   note: Key IDs are public; the paired Razorpay secret is what must stay server-side.
 ```
 
@@ -76,11 +78,12 @@ Files are walked (skipping VCS/dependency dirs, binaries and large files) and ma
 
 ## About the example secrets
 
-Everything under `examples/` is **clearly fake** (labelled `EXAMPLE`/`FAKE`)
-and exists only so the scanner has something to find. Note that secret
-scanners — including this one and GitHub's — will flag those files; that is
-expected. Tests assemble their fake secrets at runtime so the test suite
-itself stays scanner-clean.
+Everything under `examples/` is **clearly fake** and exists only so the
+scanner has something to find. Demo values are deliberately not
+provider-shaped, so GitHub secret scanning does not alert on them;
+SecretSweep flags them as hard-coded credential assignments (provider
+patterns are covered by tests, which assemble fake secrets at runtime so
+the test suite itself stays scanner-clean).
 
 ## Roadmap
 

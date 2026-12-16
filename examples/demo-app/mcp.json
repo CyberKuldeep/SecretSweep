@@ -4,7 +4,7 @@
       "command": "node",
       "args": ["server.js"],
       "env": {
-        "GITHUB_TOKEN": "ghp_EXAMPLEFAKE00000000000000000000000000000"
+        "API_KEY": "hardcodedMcpValue123456"
       }
     }
   }

@@ -72,8 +72,8 @@ PATTERNS: list[Pattern] = [
     Pattern("jwt", "JSON Web Token (JWT)", "medium",
             re.compile(r"\beyJ[A-Za-z0-9_\-]{10,}\.eyJ[A-Za-z0-9_\-]{10,}\.[A-Za-z0-9_\-]{10,}\b")),
     Pattern("generic-assignment", "Hard-coded credential assignment", "high",
-            re.compile(r"(?i)\b(?:api[_-]?key|secret[_-]?key|access[_-]?token|auth[_-]?token|"
-                       r"password|passwd|client[_-]?secret)\b\s*[:=]\s*[\"']([^\"'\s]{8,})[\"']")),
+            re.compile(r"(?i)[\"']?\b(?:api[_-]?key|secret[_-]?key|access[_-]?token|auth[_-]?token|"
+                       r"password|passwd|client[_-]?secret)\b[\"']?\s*[:=]\s*[\"']([^\"'\s]{8,})[\"']")),
 ]
 
 

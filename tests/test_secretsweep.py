@@ -64,7 +64,7 @@ class SecretSweepTests(unittest.TestCase):
         findings, scanned = scan_tree(EXAMPLES / "demo-app")
         self.assertGreaterEqual(scanned, 3)
         rules = {f.rule for f in findings}
-        for expected in ("aws-access-key", "stripe-secret-key",
+        for expected in ("generic-assignment",
                          "stripe-publishable-key", "razorpay-key-id",
                          "env-not-ignored"):
             self.assertIn(expected, rules)

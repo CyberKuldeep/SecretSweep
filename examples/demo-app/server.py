@@ -1,6 +1,7 @@
 # EXAMPLE fake credentials for the SecretSweep demo only.
-API_KEY = "EXAMPLE-FAKE-hardcoded-value-1234"
-# Generic assignment below is intentionally NOT labelled example in the value,
-# so the generic detector fires. It is still fake.
+# Values are deliberately NOT provider-shaped, so GitHub secret scanning
+# does not alert on this demo; SecretSweep flags them as hard-coded
+# credential assignments instead.
+api_key = "hardcodedDemoValue123456"
 auth_token = "hardcodedTokenValue12345"
-GOOGLE_KEY = "AIzaEXAMPLEFAKE000000000000000000000000"
+client_secret = "hardcodedGoogleValue123456"
