@@ -99,4 +99,3 @@ Use this tool only on code, configs and repositories you own or are explicitly a
 
 MIT — see [LICENSE](LICENSE).
 
-Built by Veylance Security — Want a complete VAPT? Book a free 30-minute scoping call: contact@veylancesecurity.com

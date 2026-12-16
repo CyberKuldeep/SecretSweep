@@ -9,7 +9,7 @@ description = "Scan a working tree and git history for leaked secrets, tuned for
 readme = "README.md"
 license = { text = "MIT" }
 requires-python = ">=3.11"
-authors = [{ name = "Kuldeep Pal / Veylance Security" }]
+authors = [{ name = "Kuldeep Pal" }]
 dependencies = []
 
 [project.scripts]
